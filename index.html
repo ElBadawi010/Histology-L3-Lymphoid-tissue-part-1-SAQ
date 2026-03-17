@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Written Exam</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #008080; --secondary: #004d4d; --accent: #ff9800; --bg: #f0f4f8; --text: #2d3436; --white: #ffffff; --success: #2ecc71; --error: #e74c3c; --gray: #7f8fa6; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--bg); color: var(--text); margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .container { background: var(--white); width: 95%; max-width: 750px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); padding: 25px; text-align: center; position: relative; }
+        
+        header h1 { color: var(--primary); margin: 0; font-size: 1.4rem; letter-spacing: 0.5px; }
+        .btn { background: linear-gradient(45deg, var(--primary), var(--secondary)); color: white; border: none; padding: 12px 30px; font-size: 1rem; border-radius: 50px; cursor: pointer; font-family: 'Poppins', sans-serif; margin-top: 15px; transition: transform 0.2s; box-shadow: 0 4px 15px rgba(0,128,128,0.3); font-weight: 600; }
+        .btn:hover { transform: scale(1.02); }
+        .btn-gray { background: var(--gray); box-shadow: 0 4px 15px rgba(127,143,166,0.3); }
+        .btn-gray:hover { background: #718093; }
+        .btn-warning { background: linear-gradient(45deg, #e67e22, #d35400); box-shadow: 0 4px 15px rgba(230,126,34,0.3); }
+        
+        .btn-yes { background: var(--success); width: 45%; margin: 5px; box-sizing: border-box;}
+        .btn-no { background: var(--error); width: 45%; margin: 5px; box-sizing: border-box;}
+        
+        .nav-buttons { display: flex; gap: 15px; justify-content: space-between; margin-top: 20px; }
+        .nav-buttons .btn { margin-top: 0; max-width: 48%; width: 100%; }
+        
+        .difficulty-selector { width: 100%; max-width: 250px; padding: 10px; margin: 15px auto; border-radius: 8px; border: 2px solid var(--primary); font-family: 'Poppins', sans-serif; font-weight: 600; color: var(--secondary); outline: none; cursor: pointer; background: #f8f9fa; }
+        
+        .question-header { display: flex; flex-direction: column; align-items: flex-start; margin-bottom: 20px; border-bottom: 2px solid #eee; padding-bottom: 15px; }
+        .badges-container { display: flex; gap: 10px; margin-bottom: 10px; }
+        
+        .question-box { font-size: 1.1rem; font-weight: 600; text-align: left; color: var(--secondary); line-height: 1.6; margin: 0; }
+        
+        .badge { display: inline-block; padding: 4px 12px; border-radius: 4px; font-size: 0.85rem; font-weight: bold; text-transform: uppercase; color: white; }
+        .badge-type { background: var(--accent); }
+        .badge-easy { background-color: #2ecc71; }
+        .badge-medium { background-color: #f1c40f; color: #333; }
+        .badge-hard { background-color: #e74c3c; }
+        
+        .essay-area { width: 95%; height: 150px; padding: 15px; border: 2px solid #e0e0e0; border-radius: 10px; font-family: inherit; font-size: 1rem; margin-bottom: 15px; resize: vertical; background: #fafafa; }
+        .essay-area:focus { border-color: var(--primary); outline: none; background: #fff; }
+        
+        .model-answer-box { display: none; background: #e8f4f8; border-left: 5px solid var(--primary); padding: 20px; margin-top: 20px; text-align: left; border-radius: 8px; font-size: 0.95rem; line-height: 1.6; white-space: pre-line; color: #1a252f;}
+        
+        .screen { display: none; animation: fadeIn 0.4s ease; }
+        .screen.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .progress-bar { width: 100%; height: 8px; background: #eee; margin: 20px 0; border-radius: 10px; overflow: hidden; }
+        .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.3s ease; }
+        
+        .contact-card { background: #f8f9fa; border: 1px dashed var(--primary); padding: 20px; border-radius: 12px; margin: 20px 0; }
+        .social-btns { display: flex; gap: 10px; justify-content: center; margin-top: 15px; }
+        .social-link { text-decoration: none; padding: 10px 20px; border-radius: 50px; font-size: 0.9rem; color: white; }
+        .telegram { background: #0088cc; }
+        .whatsapp { background: #25d366; }
+
+        #retry-container { background: #fff3e0; border: 1px solid #ffe0b2; padding: 15px; border-radius: 12px; margin-top: 15px; }
+        #retry-container p { color: #d35400; margin: 0 0 10px 0; font-weight: 700; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div id="start-screen" class="screen active">
+        <header>
+            <h1>ElBadawi Med Academy 🩺</h1>
+            <p>Dr. El-Sayed El-Badawy</p>
+        </header>
+        <div style="margin: 25px 0;"><img src="https://cdn-icons-png.flaticon.com/512/3063/3063205.png" width="90"></div>
+        <h3 id="quiz-title-display" style="color:var(--accent);">Written Exam</h3>
+        <p>20 Essay Questions | Select Difficulty</p>
+        
+        <select id="difficulty-filter" class="difficulty-selector">
+            <option value="all">🌐 All Questions (Mix)</option>
+            <option value="easy">🟢 Easy Only</option>
+            <option value="medium">🟡 Medium Only</option>
+            <option value="hard">🔴 Hard (Clinical Scenarios)</option>
+        </select>
+
+        <p style="font-size:0.8rem; color:#777;">90 Seconds per Question</p>
+        <button class="btn" style="width:100%; max-width:250px;" onclick="startQuiz()">Start Exam</button>
+    </div>
+
+    <div id="quiz-screen" class="screen">
+        <div class="progress-bar"><div id="progress" class="progress-fill"></div></div>
+        <div id="timer" style="color:var(--error); font-weight:bold; margin-bottom:10px;"></div>
+        
+        <div class="question-header">
+            <div class="badges-container">
+                <span id="q-type" class="badge badge-type">Question Type</span>
+                <span id="difficulty-badge" class="badge">Difficulty</span>
+            </div>
+            <div class="question-box" id="question-text"></div>
+        </div>
+        
+        <textarea class="essay-area" id="user-input" placeholder="Type your answer here... (Self-check mode)" oninput="saveCurrentText()"></textarea>
+        
+        <button id="show-model-btn" class="btn" style="width:100%; max-width:250px;" onclick="showModelAnswer()">👁️ Show Model Answer</button>
+        
+        <div id="model-answer-display" class="model-answer-box">
+            <strong style="color: var(--primary);">📝 Model Answer:</strong><br><br>
+            <span id="model-text"></span>
+        </div>
+        
+        <div id="self-grade-section" style="display:none; margin-top:20px; border-top:1px solid #eee; padding-top:15px;">
+            <p style="font-weight:600; margin-bottom:10px;">Compare your answer. Did you get the key points?</p>
+            <div style="display:flex; justify-content:center;">
+                <button id="btn-grade-yes" class="btn btn-yes" onclick="grade(true)">✅ Yes (Correct)</button>
+                <button id="btn-grade-no" class="btn btn-no" onclick="grade(false)">❌ No (Incorrect)</button>
+            </div>
+        </div>
+
+        <div class="nav-buttons">
+            <button id="prev-btn" class="btn btn-gray" style="display:none;" onclick="prevQuestion()">⬅️ Previous</button>
+            <button id="next-btn" class="btn" style="display:none;" onclick="nextQuestion()">Next ➡️</button>
+        </div>
+    </div>
+
+    <div id="result-screen" class="screen">
+        <h2>Exam Complete!</h2>
+        <div style="font-size:3rem; font-weight:bold; color:var(--primary);" id="final-score">0%</div>
+        <div style="background:var(--accent); color:white; padding:5px 20px; border-radius:20px; font-weight:700; margin-bottom:20px;" id="rank-text">Student</div>
+        
+        <div id="retry-container" style="display: none;">
+            <p>You have some incorrect answers. Review and retry!</p>
+            <button id="retry-btn" class="btn btn-warning" style="width:100%; max-width:250px;" onclick="retryMistakes()">Retry Mistakes 🔄</button>
+        </div>
+
+        <div class="contact-card">
+            <strong>👨‍⚕️ Send Score to Dr. El-Sayed:</strong>
+            <p style="margin:5px 0 10px 0;">Please forward your result.</p>
+            <div style="font-weight:600;">📱 01065615878 | 💬 @ElBadawi010</div>
+            <div class="social-btns">
+                <a href="#" id="tg-share" target="_blank" class="social-link telegram">Telegram</a>
+                <a href="#" id="wa-share" target="_blank" class="social-link whatsapp">WhatsApp</a>
+            </div>
+        </div>
+        <button class="btn" style="width:100%; max-width:250px;" onclick="location.reload()">Return to Main Menu 🔄</button>
+    </div>
+    <footer style="margin-top:25px; font-size:0.8rem; color:#aaa;">Prepared by: Dr. El-Sayed El-Badawy</footer>
+</div>
+
+<audio id="sound-correct" src="https://actions.google.com/sounds/v1/cartoon/magic_chime.ogg"></audio>
+<audio id="sound-wrong" src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg"></audio>
+
+<script>
+    const quizTitle = "Lymphatic System - Part 1 (Written)"; 
+
+    const essayQuestions = [
+        { 
+            question: "Define the Lymphatic Follicle (Nodule) and briefly describe its main components.", 
+            modelAnswer: "It is the structural and functional unit of the lymphoid tissue. It is a basophilic mass of lymphoid tissue that is not surrounded by a capsule. It mainly consists of small lymphocytes (mostly B-lymphocytes and few T-lymphocytes), a few macrophages, and dendritic reticular cells.", 
+            type: "Define",
+            difficulty: "easy"
+        },
+        { 
+            question: "Enumerate the Primary and Secondary lymphatic organs.", 
+            modelAnswer: "Primary lymphatic organs:\n1. Bone marrow\n2. Thymus\n\nSecondary lymphatic organs:\n1. Lymph node\n2. Spleen\n3. Tonsils", 
+            type: "Enumerate",
+            difficulty: "easy"
+        },
+        { 
+            question: "Give reason: The endothelium lining the lymph sinuses of a lymph node is unique compared to typical blood vessels.", 
+            modelAnswer: "The endothelium lining the lymph sinuses is unique because it lacks a continuous basement membrane. This structural modification allows for the free exchange and movement of lymph, lymphocytes, and macrophages, facilitating the efficient filtration of lymph.", 
+            type: "Give Reason",
+            difficulty: "medium"
+        },
+        { 
+            question: "A child presents with a congenital immunodeficiency characterized by a severe lack of Cell-Mediated Immunity. Based on histological regions of the lymph node, which specific zone is most likely hypoplastic or depleted?", 
+            modelAnswer: "The affected region is the Paracortex, also known as the Thymus Dependent Zone. This area is normally located between the cortex and medulla and is specifically rich in T-lymphocytes, which mediate cell-mediated immunity.", 
+            type: "Clinical Case",
+            difficulty: "hard"
+        },
+        { 
+            question: "Enumerate the cellular components found within a non-capsulated lymphatic follicle.", 
+            modelAnswer: "1. Small lymphocytes (predominantly B-lymphocytes with a few T-lymphocytes).\n2. Macrophages (present in few numbers).\n3. Dendritic reticular cells.", 
+            type: "Enumerate",
+            difficulty: "medium"
+        },
+        { 
+            question: "Define the Thymus Dependent Zone within a lymph node.", 
+            modelAnswer: "The Thymus Dependent Zone (or Paracortex) is the histological region located between the cortex and the medulla of the lymph node. It is functionally significant because it is the zone exclusively rich in T-lymphocytes.", 
+            type: "Define",
+            difficulty: "medium"
+        },
+        { 
+            question: "Give reason: The center of a secondary lymphatic follicle appears paler under microscopic examination compared to the periphery.", 
+            modelAnswer: "The central area appears pale because it contains the 'germinal center'. This forms as a result of exposure to infection or antigens, causing small B-lymphocytes (which have dark nuclei) to develop into activated medium-sized lymphocytes (which have pale nuclei) that aggregate in the center.", 
+            type: "Give Reason",
+            difficulty: "hard"
+        },
+        { 
+            question: "Enumerate the three primary functions of a lymph node.", 
+            modelAnswer: "1. Filtration of lymph (carried out by macrophages within the lymph sinuses).\n2. Humoral immunity (carried out by B-lymphocytes).\n3. Cell-mediated immunity (carried out by T-lymphocytes).", 
+            type: "Enumerate",
+            difficulty: "easy"
+        },
+        { 
+            question: "A 6-year-old patient suffers from chronic mouth breathing, snoring, and altered voice. Nasoendoscopy reveals enlarged lymphatic masses in the nasopharynx. Identify the tonsil involved and state its specific covering epithelium.", 
+            modelAnswer: "The involved structure is the Pharyngeal tonsil (commonly known as adenoids). It is covered by pseudo-stratified columnar ciliated epithelium, which forms surface folds rather than true crypts.", 
+            type: "Clinical Case",
+            difficulty: "hard"
+        },
+        { 
+            question: "Define the Palatine tonsils and state their anatomical location.", 
+            modelAnswer: "The Palatine tonsils are two distinct masses of lymphatic tissue. They are anatomically embedded in the connective tissue situated immediately under the mucous membrane of the oro-pharynx.", 
+            type: "Define",
+            difficulty: "easy"
+        },
+        { 
+            question: "Give reason: Dendritic reticular cells are vital in lymphatic nodules despite lacking phagocytic capabilities.", 
+            modelAnswer: "Although they are non-phagocytic, dendritic reticular cells are essential because they trap and present antigens on their surface, thereby facilitating and stimulating the production of antibodies by B-lymphocytes.", 
+            type: "Give Reason",
+            difficulty: "medium"
+        },
+        { 
+            question: "Enumerate the structural components that make up the Stroma of a lymph node.", 
+            modelAnswer: "1. Capsule (formed of dense connective tissue fibers).\n2. Trabeculae (septa arising from the deep surface of the capsule).\n3. Reticular fibers (forming a supportive network that holds the parenchymal cells).", 
+            type: "Enumerate",
+            difficulty: "medium"
+        },
+        { 
+            question: "During an excision procedure at the posterior aspect of the oral cavity, a pathologist examines the tissue and notes the complete absence of a connective tissue capsule around the lymphoid masses. Which tonsillar tissue is this?", 
+            modelAnswer: "This tissue belongs to the Lingual tonsils. They are located at the root of the tongue and are histologically similar to the palatine tonsils, but they are uniquely characterized by lacking a distinct connective tissue capsule.", 
+            type: "Clinical Case",
+            difficulty: "hard"
+        },
+        { 
+            question: "Define the Medullary Cords found in a lymph node.", 
+            modelAnswer: "Medullary cords are irregular cord-like arrangements of lymphatic tissue located in the medulla of a lymph node. They are separated by medullary sinuses and contain a high concentration of plasmablasts and plasma cells compared to cortical follicles.", 
+            type: "Define",
+            difficulty: "medium"
+        },
+        { 
+            question: "Give reason: Tonsils are anatomically positioned in the pharynx and act as a 'quick defense mechanism'.", 
+            modelAnswer: "Because of their strategic location at the gateway of the respiratory and digestive tracts, tonsils provide rapid defense by instantly forming antibodies against infective agents or antigens that enter the body via ingested food or inhaled air.", 
+            type: "Give Reason",
+            difficulty: "easy"
+        },
+        { 
+            question: "Enumerate the three main types of tonsils present in the human body.", 
+            modelAnswer: "1. Palatine tonsils.\n2. Pharyngeal tonsils (also known as adenoids).\n3. Lingual tonsils.", 
+            type: "Enumerate",
+            difficulty: "easy"
+        },
+        { 
+            question: "A patient responds to a bacterial infection by producing large amounts of circulating antibodies. Histologically, which compartment of the lymph node parenchyma is most actively involved, and which cells are multiplying?", 
+            modelAnswer: "The compartment most actively involved is the Cortex, specifically within the secondary Cortical Follicles (germinal centers). The cells actively multiplying and differentiating are the B-lymphocytes (developing into plasma cells for antibody production).", 
+            type: "Clinical Case",
+            difficulty: "hard"
+        },
+        { 
+            question: "Give reason: The cortex of a lymph node appears compartmentalized rather than as a single continuous mass.", 
+            modelAnswer: "The cortex appears compartmentalized because of the presence of trabeculae. These are extensions of dense connective tissue that arise from the deep surface of the outer capsule and penetrate inwards, dividing the outer cortex into regular compartments.", 
+            type: "Give Reason",
+            difficulty: "medium"
+        },
+        { 
+            question: "Define Tonsillar Crypts.", 
+            modelAnswer: "Tonsillar crypts are deep, narrow invaginations or epithelial dips found primarily in the palatine tonsils. They are formed when the overlying stratified squamous (non-keratinized) epithelium dips down into the underlying lymphatic tissue.", 
+            type: "Define",
+            difficulty: "easy"
+        },
+        { 
+            question: "A pathogen enters a lymph node via an afferent lymphatic vessel. Describe the sequential flow of lymph through the node's sinuses where macrophages will attempt to filter the pathogen.", 
+            modelAnswer: "The pathogen will enter through the Afferent Lymphatic vessel, flow into the Subcapsular Sinus just beneath the capsule, travel down through the Cortical Sinuses running alongside the trabeculae, enter the Medullary Sinuses between the medullary cords, and finally exit the node via the Efferent Lymphatic vessel.", 
+            type: "Clinical Case",
+            difficulty: "hard"
+        }
+    ];
+
+    let userScores = []; 
+    let userTexts = [];  
+    let questionQueue = [];
+    let currentQueueIndex = 0;
+    let timer;
+    const timePerQuestion = 90;
+
+    document.getElementById('quiz-title-display').innerText = quizTitle;
+
+    function startQuiz() {
+        if(essayQuestions.length === 0) {
+            alert("No questions found! Please add questions to the array.");
+            return;
+        }
+
+        const selectedDifficulty = document.getElementById('difficulty-filter').value;
+        questionQueue = [];
+        
+        essayQuestions.forEach((q, index) => {
+            if (selectedDifficulty === 'all' || q.difficulty === selectedDifficulty) {
+                questionQueue.push(index);
+            }
+        });
+
+        if(questionQueue.length === 0) {
+            alert("No questions available for the selected difficulty level.");
+            return;
+        }
+
+        userScores = new Array(essayQuestions.length).fill(null);
+        userTexts = new Array(essayQuestions.length).fill("");
+        currentQueueIndex = 0;
+        
+        document.getElementById('start-screen').classList.remove('active');
+        document.getElementById('quiz-screen').classList.add('active');
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        resetState();
+        let realIndex = questionQueue[currentQueueIndex];
+        const q = essayQuestions[realIndex];
+        
+        document.getElementById('q-type').innerText = q.type;
+        document.getElementById('question-text').innerText = "Q" + (currentQueueIndex + 1) + ". " + q.question;
+        
+        const badge = document.getElementById('difficulty-badge');
+        badge.innerText = q.difficulty || "unrated";
+        badge.className = "badge"; 
+        if(q.difficulty === 'easy') badge.classList.add('badge-easy');
+        else if(q.difficulty === 'medium') badge.classList.add('badge-medium');
+        else if(q.difficulty === 'hard') badge.classList.add('badge-hard');
+
+        document.getElementById('progress').style.width = ((currentQueueIndex / questionQueue.length) * 100) + "%";
+        
+        document.getElementById('prev-btn').style.display = currentQueueIndex > 0 ? 'block' : 'none';
+        
+        document.getElementById('user-input').value = userTexts[realIndex];
+
+        if (userScores[realIndex] !== null) {
+            document.getElementById('timer').innerText = '⏳ Graded';
+            document.getElementById('model-text').innerText = q.modelAnswer;
+            document.getElementById('model-answer-display').style.display = 'block';
+            document.getElementById('show-model-btn').style.display = 'none';
+            document.getElementById('self-grade-section').style.display = 'block';
+            document.getElementById('next-btn').style.display = 'block'; 
+            
+            const yesBtn = document.getElementById('btn-grade-yes');
+            const noBtn = document.getElementById('btn-grade-no');
+            if (userScores[realIndex] === true) {
+                yesBtn.style.border = "3px solid #1e8449";
+                noBtn.style.border = "none";
+            } else {
+                noBtn.style.border = "none";
+                yesBtn.style.border = "none";
+                noBtn.style.border = "3px solid #922b21";
+            }
+        } else {
+            document.getElementById('btn-grade-yes').style.border = "none";
+            document.getElementById('btn-grade-no').style.border = "none";
+            startTimer();
+        }
+    }
+
+    function resetState() {
+        clearInterval(timer);
+        document.getElementById('model-answer-display').style.display = 'none';
+        document.getElementById('self-grade-section').style.display = 'none';
+        document.getElementById('show-model-btn').style.display = 'inline-block';
+        document.getElementById('next-btn').style.display = 'none';
+        document.getElementById('timer').innerText = '';
+    }
+
+    function saveCurrentText() {
+        let realIndex = questionQueue[currentQueueIndex];
+        userTexts[realIndex] = document.getElementById('user-input').value;
+    }
+
+    function startTimer() {
+        let timeLeft = timePerQuestion;
+        document.getElementById('timer').innerText = `⏳ ${timeLeft}s`;
+        timer = setInterval(() => {
+            timeLeft--;
+            document.getElementById('timer').innerText = `⏳ ${timeLeft}s`;
+            if (timeLeft <= 0) {
+                clearInterval(timer);
+                showModelAnswer(); 
+            }
+        }, 1000);
+    }
+
+    function showModelAnswer() {
+        clearInterval(timer);
+        saveCurrentText();
+        let realIndex = questionQueue[currentQueueIndex];
+        const q = essayQuestions[realIndex];
+        
+        document.getElementById('model-text').innerText = q.modelAnswer;
+        document.getElementById('model-answer-display').style.display = 'block';
+        document.getElementById('self-grade-section').style.display = 'block';
+        document.getElementById('show-model-btn').style.display = 'none';
+    }
+
+    function grade(isCorrect) {
+        let realIndex = questionQueue[currentQueueIndex];
+        userScores[realIndex] = isCorrect;
+        saveCurrentText();
+        
+        if (isCorrect) {
+            playSound('correct');
+        } else {
+            playSound('wrong');
+        }
+        
+        nextQuestion();
+    }
+
+    function nextQuestion() {
+        if (currentQueueIndex < questionQueue.length - 1) {
+            currentQueueIndex++;
+            loadQuestion();
+        } else {
+            let allGraded = true;
+            for(let i = 0; i < questionQueue.length; i++){
+                if(userScores[questionQueue[i]] === null) allGraded = false;
+            }
+            
+            if(!allGraded) {
+                alert("Please grade all questions before finishing.");
+            } else {
+                showResults();
+            }
+        }
+    }
+
+    function prevQuestion() {
+        if (currentQueueIndex > 0) {
+            currentQueueIndex--;
+            loadQuestion();
+        }
+    }
+
+    function showResults() {
+        document.getElementById('quiz-screen').classList.remove('active');
+        document.getElementById('result-screen').classList.add('active');
+        
+        let finalScore = 0;
+        let wrongIndices = [];
+        
+        questionQueue.forEach((realIndex) => {
+            if (userScores[realIndex] === true) {
+                finalScore++;
+            } else if (userScores[realIndex] === false) {
+                wrongIndices.push(realIndex);
+            }
+        });
+
+        const percentage = Math.round((finalScore / questionQueue.length) * 100);
+        document.getElementById('final-score').innerText = percentage + "%";
+        
+        let rank = "Fail (راسب)";
+        if (percentage >= 90) rank = "Excellent (ممتاز) 🌟";
+        else if (percentage >= 80) rank = "Very Good (جيد جداً) 👏";
+        else if (percentage >= 65) rank = "Good (جيد) 👍";
+        else if (percentage >= 50) rank = "Pass (مقبول) 😐";
+        
+        document.getElementById('rank-text').innerText = rank;
+
+        const selectedDifficulty = document.getElementById('difficulty-filter').options[document.getElementById('difficulty-filter').selectedIndex].text;
+
+        const message = `Hello Dr. El-Sayed, I completed the Written Exam: [${quizTitle}]\nMode: ${selectedDifficulty}\nScore: ${percentage}% (${finalScore}/${questionQueue.length})\nRank: ${rank}`;
+        const encodedMsg = encodeURIComponent(message);
+        
+        document.getElementById('tg-share').href = `https://t.me/ELBADAWI010?text=${encodedMsg}`;
+        document.getElementById('wa-share').href = `https://wa.me/201065615878?text=${encodedMsg}`;
+
+        const retryContainer = document.getElementById('retry-container');
+        if (wrongIndices.length > 0) {
+            retryContainer.style.display = 'block';
+            document.getElementById('retry-btn').innerText = `Retry Mistakes (${wrongIndices.length}) 🔄`;
+            window.currentWrongIndices = wrongIndices;
+        } else {
+            retryContainer.style.display = 'none';
+        }
+    }
+
+    function retryMistakes() {
+        questionQueue = window.currentWrongIndices;
+        currentQueueIndex = 0;
+        
+        questionQueue.forEach(idx => {
+            userScores[idx] = null;
+            userTexts[idx] = ""; 
+        });
+        
+        document.getElementById('result-screen').classList.remove('active');
+        document.getElementById('quiz-screen').classList.add('active');
+        loadQuestion();
+    }
+
+    function playSound(type) {
+        const id = type === 'correct' ? 'sound-correct' : 'sound-wrong';
+        document.getElementById(id).play().catch(e => {});
+    }
+</script>
+</body>
+</html>
